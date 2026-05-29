@@ -6,6 +6,8 @@ import {
   StyleSheet,
   Alert,
   StatusBar,
+  PermissionsAndroid,
+  Platform,
 } from 'react-native';
 import {
   launchCamera,
@@ -42,6 +44,23 @@ export default function HomeScreen() {
   );
 
   const onTakePhoto = useCallback(async () => {
+    if (Platform.OS === 'android') {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.CAMERA,
+        {
+          title: 'Camera Permission',
+          message: 'ScanYourCloth needs camera access to photograph fabric.',
+          buttonPositive: 'OK',
+        },
+      );
+      if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+        Alert.alert(
+          'Permission needed',
+          'Enable Camera permission in Settings to take photos.',
+        );
+        return;
+      }
+    }
     const result = await launchCamera({
       mediaType: 'photo',
       includeBase64: true,

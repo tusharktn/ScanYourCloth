@@ -123,7 +123,7 @@ export default function ResultScreen() {
           <Image
             source={{ uri: imageUrl }}
             style={styles.generatedImage}
-            resizeMode="cover"
+            resizeMode="contain"
           />
           {downloading ? (
             <View style={styles.downloadBadge}>
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   },
   generatedImage: {
     width: '100%',
-    aspectRatio: 9 / 16,
+    aspectRatio: 3 / 4,
   },
   downloadBadge: {
     position: 'absolute',
